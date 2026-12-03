@@ -1,0 +1,65 @@
+{
+  "titulo": "Fundamentos de Angular",
+  "preguntas": [
+    {
+      "enunciado": "¿Qué caracteriza a un componente standalone en Angular?",
+      "opciones": ["Necesita declararse en un NgModule", "No necesita NgModule e importa sus dependencias directamente", "Solo puede usarse en el componente raíz", "No puede tener plantilla HTML"],
+      "correcta": 1,
+      "explicacion": "Los componentes standalone declaran sus dependencias en su propio array imports, sin depender de un NgModule."
+    },
+    {
+      "enunciado": "¿Dónde se recomienda hacer las peticiones HTTP en Angular?",
+      "opciones": ["En la plantilla HTML", "En el archivo angular.json", "En un servicio inyectable", "En el CSS del componente"],
+      "correcta": 2,
+      "explicacion": "Los servicios separan la lógica de datos de la vista y se pueden reutilizar en varios componentes."
+    },
+    {
+      "enunciado": "¿Qué función habilita HttpClient en una aplicación standalone?",
+      "opciones": ["provideHttpClient()", "importHttp()", "HttpModule.forRoot()", "enableHttp()"],
+      "correcta": 0,
+      "explicacion": "provideHttpClient() se añade a los providers de app.config.ts para poder inyectar HttpClient."
+    },
+    {
+      "enunciado": "¿Qué devuelve un método de HttpClient como post()?",
+      "opciones": ["Una promesa resuelta", "Un string", "Un array", "Un Observable"],
+      "correcta": 3,
+      "explicacion": "HttpClient devuelve Observables, y la petición se lanza al suscribirse."
+    },
+    {
+      "enunciado": "¿Para qué sirve un signal en Angular?",
+      "opciones": ["Para definir rutas", "Para guardar estado reactivo que actualiza la vista", "Para compilar la app", "Para conectar con la base de datos"],
+      "correcta": 1,
+      "explicacion": "Un signal guarda un valor y avisa a Angular cuando cambia para que actualice la plantilla."
+    },
+    {
+      "enunciado": "¿Qué validador impide enviar un campo vacío en un formulario reactivo?",
+      "opciones": ["Validators.email", "Validators.min", "Validators.required", "Validators.pattern"],
+      "correcta": 2,
+      "explicacion": "Validators.required marca el control como inválido si no tiene valor."
+    },
+    {
+      "enunciado": "¿Dónde debe guardarse la API key de Gemini?",
+      "opciones": ["En el archivo .env del servidor", "En el código de Angular", "En el README", "En el localStorage"],
+      "correcta": 0,
+      "explicacion": "El .env del backend mantiene la clave fuera del código y del navegador; además se excluye con .gitignore."
+    },
+    {
+      "enunciado": "¿Qué código HTTP indica que los datos enviados son incorrectos?",
+      "opciones": ["200", "500", "404", "400"],
+      "correcta": 3,
+      "explicacion": "400 Bad Request indica un error del cliente, como datos que no pasan la validación."
+    },
+    {
+      "enunciado": "¿Qué hace el middleware express.json()?",
+      "opciones": ["Sirve archivos estáticos", "Convierte el cuerpo JSON de la petición en req.body", "Activa CORS", "Arranca el servidor"],
+      "correcta": 1,
+      "explicacion": "express.json() parsea el cuerpo de las peticiones con JSON y lo deja disponible en req.body."
+    },
+    {
+      "enunciado": "¿Qué sintaxis de Angular muestra un bloque solo si se cumple una condición?",
+      "opciones": ["@for", "@switch", "@if", "@defer"],
+      "correcta": 2,
+      "explicacion": "@if renderiza su contenido únicamente cuando la condición es verdadera."
+    }
+  ]
+}
