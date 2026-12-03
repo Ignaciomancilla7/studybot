@@ -1,0 +1,17 @@
+main { max-width: 760px; margin: 0 auto; padding: 32px 16px 48px; display: flex; flex-direction: column; gap: 20px; }
+.hero { text-align: center; }
+.logo {
+  width: 72px; height: 72px; margin: 0 auto 8px; font-size: 2.4rem; display: grid; place-items: center;
+  border-radius: 22px; background: linear-gradient(135deg, var(--primario), #8b5cf6); box-shadow: 0 10px 30px rgba(99,102,241,.35);
+}
+h1 { margin: 0; font-size: 2.4rem; letter-spacing: -.02em; }
+.hero p { margin: 6px 0 0; color: var(--suave); }
+.estado { text-align: center; color: var(--suave); }
+.puntos { display: flex; justify-content: center; gap: 8px; }
+.puntos span { width: 12px; height: 12px; border-radius: 50%; background: var(--primario); animation: saltar 1s infinite ease-in-out; }
+.puntos span:nth-child(2) { animation-delay: .15s; }
+.puntos span:nth-child(3) { animation-delay: .3s; }
+@keyframes saltar { 0%, 80%, 100% { transform: scale(.5); opacity: .4; } 40% { transform: scale(1); opacity: 1; } }
+.alerta { background: var(--rojo-suave); border: 2px solid var(--rojo); }
+.alerta p { margin: 6px 0 0; }
+footer { text-align: center; color: var(--suave); font-size: .8rem; margin-top: 12px; }

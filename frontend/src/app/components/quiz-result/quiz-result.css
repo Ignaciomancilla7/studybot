@@ -1,0 +1,41 @@
+.cabecera { margin-bottom: 16px; }
+.cabecera h2 { margin: 0; font-size: 1.5rem; }
+.cabecera p { margin: 4px 0 10px; color: var(--suave); font-size: .9rem; }
+.progreso { height: 8px; background: var(--borde); border-radius: 99px; overflow: hidden; }
+.progreso div { height: 100%; background: linear-gradient(90deg, var(--primario), #8b5cf6); transition: width .3s; }
+.pregunta { margin-bottom: 16px; animation: entrar .35s ease both; }
+.numero { font-size: .75rem; font-weight: 700; text-transform: uppercase; letter-spacing: .05em; color: var(--primario); }
+h3 { margin: 6px 0 14px; font-size: 1.1rem; line-height: 1.4; }
+ul { list-style: none; padding: 0; margin: 0; display: grid; gap: 8px; }
+li button {
+  width: 100%; text-align: left; font: inherit; color: inherit; padding: 12px 14px;
+  border: 2px solid var(--borde); border-radius: 12px; background: var(--fondo-campo);
+  cursor: pointer; display: flex; gap: 12px; align-items: center; transition: all .15s;
+}
+li button:hover:not(:disabled) { border-color: var(--primario); transform: translateX(3px); }
+li button:disabled { cursor: default; }
+.letra {
+  flex: none; width: 28px; height: 28px; border-radius: 8px; display: grid; place-items: center;
+  font-weight: 700; font-size: .85rem; background: var(--primario-suave); color: var(--primario);
+}
+button.correcta { border-color: var(--verde); background: var(--verde-suave); }
+button.correcta .letra { background: var(--verde); color: #fff; }
+button.incorrecta { border-color: var(--rojo); background: var(--rojo-suave); }
+button.incorrecta .letra { background: var(--rojo); color: #fff; }
+button.apagada { opacity: .5; }
+.explicacion {
+  margin-top: 12px; padding: 12px 14px; border-radius: 12px; font-size: .92rem; line-height: 1.5;
+  background: var(--rojo-suave);
+}
+.explicacion.ok { background: var(--verde-suave); }
+.resumen { text-align: center; }
+.nota {
+  font-size: 3.5rem; font-weight: 800; line-height: 1;
+  background: linear-gradient(135deg, var(--primario), #8b5cf6); -webkit-background-clip: text; background-clip: text; color: transparent;
+}
+.mensaje { font-size: 1.1rem; }
+.acciones { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; }
+.acciones button { padding: 12px 20px; border-radius: 12px; font: inherit; font-weight: 600; cursor: pointer; border: 2px solid var(--primario); }
+.principal { background: var(--primario); color: #fff; }
+.secundario { background: transparent; color: var(--primario); }
+@keyframes entrar { from { opacity: 0; transform: translateY(8px); } }

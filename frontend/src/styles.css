@@ -1,0 +1,33 @@
+:root {
+  --primario: #6366f1;
+  --primario-suave: #eef2ff;
+  --verde: #16a34a;
+  --verde-suave: #dcfce7;
+  --rojo: #dc2626;
+  --rojo-suave: #fee2e2;
+  --fondo: #f5f6fb;
+  --fondo-card: #ffffff;
+  --fondo-campo: #fafbff;
+  --borde: #e2e5f0;
+  --texto: #1e1b3a;
+  --suave: #6b6f86;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --primario: #818cf8; --primario-suave: #25264a;
+    --verde-suave: #12321f; --rojo-suave: #3b1717;
+    --fondo: #0f1020; --fondo-card: #181a2f; --fondo-campo: #1f2138;
+    --borde: #2e3150; --texto: #ecebff; --suave: #9a9cb8;
+  }
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0; font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+  background: var(--fondo); color: var(--texto); min-height: 100vh;
+  background-image: radial-gradient(circle at 10% 0%, rgba(99,102,241,.12), transparent 40%),
+                    radial-gradient(circle at 90% 10%, rgba(139,92,246,.10), transparent 40%);
+}
+.card {
+  background: var(--fondo-card); border: 1px solid var(--borde); border-radius: 18px;
+  padding: 22px; box-shadow: 0 4px 20px rgba(30,27,58,.06);
+}

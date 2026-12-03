@@ -1,0 +1,29 @@
+<main>
+  <header class="hero">
+    <div class="logo">🤖</div>
+    <h1>StudyBot</h1>
+    <p>Convierte tus apuntes en un test de repaso en segundos</p>
+  </header>
+
+  <app-quiz-form [cargando]="cargando()" (generar)="generar($event)" />
+
+  @if (cargando()) {
+    <div class="card estado">
+      <div class="puntos"><span></span><span></span><span></span></div>
+      <p>StudyBot está preparando tus preguntas...</p>
+    </div>
+  }
+
+  @if (error()) {
+    <div class="card alerta" role="alert">
+      <strong>⚠️ Algo ha fallado</strong>
+      <p>{{ error() }}</p>
+    </div>
+  }
+
+  @if (quiz(); as q) {
+    <app-quiz-result [quiz]="q" (nuevo)="nuevoTest()" />
+  }
+
+  <footer>Práctica 5 · Angular + Express + Gemini</footer>
+</main>

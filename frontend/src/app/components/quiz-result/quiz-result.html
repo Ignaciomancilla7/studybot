@@ -1,0 +1,46 @@
+<section>
+  <header class="cabecera">
+    <h2>{{ quiz().titulo }}</h2>
+    <p>{{ respondidas() }} de {{ quiz().preguntas.length }} respondidas</p>
+    <div class="progreso"><div [style.width.%]="(respondidas() / quiz().preguntas.length) * 100"></div></div>
+  </header>
+
+  @for (p of quiz().preguntas; track $index; let i = $index) {
+    <article class="card pregunta">
+      <span class="numero">Pregunta {{ i + 1 }}</span>
+      <h3>{{ p.enunciado }}</h3>
+      <ul>
+        @for (op of p.opciones; track $index; let j = $index) {
+          <li>
+            <button type="button" [class]="claseOpcion(i, j)" [disabled]="respuestas()[i] !== null"
+              (click)="responder(i, j)">
+              <span class="letra">{{ letras[j] }}</span> {{ op }}
+            </button>
+          </li>
+        }
+      </ul>
+      @if (respuestas()[i] !== null) {
+        <div class="explicacion" [class.ok]="respuestas()[i] === p.correcta">
+          <strong>{{ respuestas()[i] === p.correcta ? '✅ ¡Correcto!' : '❌ Incorrecto' }}</strong>
+          {{ p.explicacion }}
+        </div>
+      }
+    </article>
+  }
+
+  @if (terminado()) {
+    <div class="card resumen">
+      <div class="nota">{{ nota() }}</div>
+      <p>Has acertado <strong>{{ aciertos() }}</strong> de {{ quiz().preguntas.length }} preguntas</p>
+      <p class="mensaje">
+        @if (nota() >= 9) { 🏆 ¡Excelente, lo dominas! }
+        @else if (nota() >= 5) { 👍 ¡Aprobado! Repasa los fallos. }
+        @else { 📖 Toca repasar un poco más. }
+      </p>
+      <div class="acciones">
+        <button type="button" class="secundario" (click)="reintentar()">🔁 Repetir test</button>
+        <button type="button" class="principal" (click)="nuevo.emit()">✨ Nuevo test</button>
+      </div>
+    </div>
+  }
+</section>

@@ -1,0 +1,43 @@
+<form class="card" [formGroup]="form" (ngSubmit)="enviar()" novalidate>
+  <label for="tema">📚 Tema o apuntes</label>
+  <textarea id="tema" formControlName="tema" rows="6"
+    placeholder="Ej.: La fotosíntesis, o pega aquí tus apuntes..."
+    [class.invalido]="tema.invalid && tema.touched"></textarea>
+  <div class="ayuda">
+    @if (tema.touched && tema.hasError('required')) {
+      <span class="error">Escribe un tema o pega tus apuntes.</span>
+    } @else if (tema.touched && tema.hasError('minlength')) {
+      <span class="error">Mínimo 10 caracteres.</span>
+    } @else if (tema.hasError('maxlength')) {
+      <span class="error">Máximo 8000 caracteres.</span>
+    }
+    <span class="contador">{{ tema.value.length }}/8000</span>
+  </div>
+
+  <div class="fila">
+    <div class="campo">
+      <label for="num">🔢 Nº de preguntas</label>
+      <input id="num" type="number" min="3" max="10" formControlName="numPreguntas"
+        [class.invalido]="numPreguntas.invalid && numPreguntas.touched" />
+      @if (numPreguntas.invalid && numPreguntas.touched) {
+        <span class="error">Entre 3 y 10.</span>
+      }
+    </div>
+
+    <div class="campo">
+      <span class="label">🎯 Dificultad</span>
+      <div class="chips">
+        @for (d of dificultades; track d.valor) {
+          <label class="chip" [class.activo]="form.controls.dificultad.value === d.valor">
+            <input type="radio" formControlName="dificultad" [value]="d.valor" />
+            {{ d.emoji }} {{ d.texto }}
+          </label>
+        }
+      </div>
+    </div>
+  </div>
+
+  <button type="submit" [disabled]="cargando()">
+    @if (cargando()) { <span class="spinner"></span> Generando... } @else { ✨ Generar test }
+  </button>
+</form>
